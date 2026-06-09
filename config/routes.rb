@@ -3,6 +3,12 @@ Rails.application.routes.draw do
   match '/experimental/compliance/*page' => 'react#index', :via => [:get]
 
   scope '/compliance' do
+    resources :findings, :only => [:index] do
+      collection do
+        get 'auto_complete_search'
+      end
+    end
+
     resources :arf_reports, :only => %i[index show destroy] do
       member do
         get 'show_html'

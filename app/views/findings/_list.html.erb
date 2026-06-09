@@ -1,0 +1,36 @@
+<table class="<%= table_css_classes %>">
+  <tr>
+    <th><%= sort :result, :as => _('Result') %></th>
+    <th><%= sort :message, :as => _('Message') %></th>
+    <th><%= sort :policy, :as => _('Policy') %></th>
+    <th><%= sort :hosts_count, :as => _('Hosts') %></th>
+    <th><%= sort :severity, :as => _('Severity') %></th>
+    <th><%= _('Actions') %></th>
+  </tr>
+  <% for finding in @findings %>
+    <tr>
+      <td><span <%= result_tag finding.result %>><%= h finding.result %></span></td>
+      <td class="ellipsis">
+        <%= link_to(finding.message.value, "#finding-details-#{finding.id}", :data => { :toggle => 'modal' }) %>
+      </td>
+      <td class="ellipsis"><%= finding_policy_link(finding) %></td>
+      <td><%= finding_hosts_link(finding) %></td>
+      <td><%= finding_severity_label(finding) %></td>
+      <td id="<%= finding_remediation_cell_id(finding) %>">
+        <%= action_buttons(finding_remediate_link(finding)) %>
+        <% if finding_remediable?(finding) %>
+          <%= react_component 'OpenscapRemediationWizard',
+                              { :report_id => finding.report_id,
+                                :host => { :name => finding.arf_report.host&.name, :id => finding.arf_report.host&.id },
+                                :supported_remediation_snippets => supported_remediation_snippets } %>
+        <% end %>
+      </td>
+    </tr>
+  <% end %>
+</table>
+
+<% for finding in @findings %>
+  <%= render :partial => 'details_modal', :locals => { :finding => finding } %>
+<% end %>
+
+<%= will_paginate_with_info @findings_pg %>

@@ -1,0 +1,34 @@
+<% content_for(:javascripts) do %>
+  <%= webpacked_plugins_js_for :foreman_openscap %>
+<% end %>
+<% content_for(:stylesheets) do %>
+  <%= webpacked_plugins_css_for :foreman_openscap %>
+<% end %>
+
+<script>
+  function copyFindingBashFix(elementId) {
+    var element = document.getElementById(elementId);
+    if (!element) {
+      return;
+    }
+
+    var text = element.textContent || element.innerText;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text);
+      return;
+    }
+
+    var textarea = document.createElement('textarea');
+    textarea.value = text;
+    textarea.style.position = 'fixed';
+    textarea.style.opacity = '0';
+    document.body.appendChild(textarea);
+    textarea.select();
+    document.execCommand('copy');
+    document.body.removeChild(textarea);
+  }
+</script>
+
+<% title _("Findings") %>
+
+<%= render :partial => 'list' %>

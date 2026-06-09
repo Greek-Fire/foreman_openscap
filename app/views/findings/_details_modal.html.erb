@@ -1,0 +1,41 @@
+<% bash_fix = finding_bash_fix(finding.message) %>
+<% bash_fix_id = "finding-bash-fix-#{finding.id}" %>
+
+<div id="finding-details-<%= finding.id %>" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="finding-details-title-<%= finding.id %>">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h4 id="finding-details-title-<%= finding.id %>" class="modal-title"><%= finding.message.value %></h4>
+      </div>
+      <div class="modal-body">
+        <h5><%= _('Description') %></h5>
+        <% if finding.message.description.present? %>
+          <%= simple_format(finding.message.description) %>
+        <% else %>
+          <p class="text-muted"><%= _('No description is available.') %></p>
+        <% end %>
+
+        <h5><%= _('Rationale') %></h5>
+        <% if finding.message.rationale.present? %>
+          <%= simple_format(finding.message.rationale) %>
+        <% else %>
+          <p class="text-muted"><%= _('No rationale is available.') %></p>
+        <% end %>
+
+        <h5><%= _('Bash fix') %></h5>
+        <% if bash_fix.present? %>
+          <pre id="<%= bash_fix_id %>" style="max-height: 480px; overflow: auto; white-space: pre; word-wrap: normal;"><%= h bash_fix %></pre>
+        <% else %>
+          <p class="text-muted"><%= _('No Bash remediation fix is available.') %></p>
+        <% end %>
+      </div>
+      <div class="modal-footer">
+        <% if bash_fix.present? %>
+          <button type="button" class="btn btn-primary" onclick="copyFindingBashFix('<%= bash_fix_id %>')"><%= _('Copy') %></button>
+        <% end %>
+        <button type="button" class="btn btn-default" data-dismiss="modal"><%= _('Close') %></button>
+      </div>
+    </div>
+  </div>
+</div>

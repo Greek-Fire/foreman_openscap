@@ -51,6 +51,7 @@ module ForemanOpenscap
           security_block :foreman_openscap do
             permission :view_arf_reports, { :arf_reports => %i[index show parse_html show_html show_log
                                                               parse_bzip auto_complete_search download_html],
+                                            :findings => %i[index auto_complete_search],
                                             'api/v2/compliance/arf_reports' => %i[index show download download_html],
                                             :compliance_hosts => [:show] },
                       :resource_type => 'ForemanOpenscap::ArfReport'
@@ -139,6 +140,9 @@ module ForemanOpenscap
           menu :top_menu, :compliance_reports, :caption => N_('Reports'),
                                               :url_hash => { :controller => :arf_reports, :action => :index },
                                               :parent => :hosts_menu
+          menu :top_menu, :compliance_findings, :caption => N_('Findings'),
+                                               :url_hash => { :controller => :findings, :action => :index },
+                                               :parent => :hosts_menu
           menu :top_menu, :compliance_files, :caption => N_('Tailoring Files'),
                                             :url_hash => { :controller => :tailoring_files, :action => :index },
                                             :parent => :hosts_menu
